@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chat App V2 (Beta) — Update Log</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{
+            --bg:#f7f8fc;
+            --card:#ffffff;
+            --accent:#6c5ce7;
+            --muted:#6c6f78;
+        }
+        *{box-sizing:border-box}
+        body{font-family:Inter,Segoe UI,Arial; margin:0; background:var(--bg); color:#222}
+        header{background:linear-gradient(135deg,var(--accent),#a29bfe); color:#fff; padding:40px 20px; text-align:center}
+        header h1{margin:0; font-size:1.6rem}
+        .container{max-width:900px; margin:24px auto; padding:0 18px}
+        .card{background:var(--card); border-radius:12px; box-shadow:0 8px 30px rgba(16,24,40,0.06); padding:20px; margin-bottom:18px}
+        .meta{display:flex; align-items:center; gap:12px; color:var(--muted); font-size:0.95rem; margin-bottom:8px}
+        .version{background:rgba(108,92,231,0.12); color:var(--accent); padding:6px 10px; border-radius:999px; font-weight:600}
+        .date{font-size:0.9rem}
+        .log {white-space:pre-line; color:#333; line-height:1.6}
+        .back {display:inline-flex; gap:8px; align-items:center; text-decoration:none; color:var(--accent); margin-top:10px}
+        .back:hover {text-decoration:underline}
+        /* kod bloğu */
+        pre{background:#0b1220; color:#e6eef6; padding:12px; border-radius:8px; overflow:auto; font-family:Menlo,monospace; font-size:0.9rem}
+        @media(max-width:600px){ header{padding:28px 12px} .container{padding:0 12px} }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Chat App V2 — Update Log</h1>
+        <div style="opacity:0.95; margin-top:6px;">Proje: Chat App V2 (Beta) · kudopy.xyz</div>
+    </header>
+
+    <main class="container">
+        <!-- Latest Release -->
+        <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                <div>
+                    <div class="meta">
+                        <span class="version">v2.2</span>
+                        <span class="date">Yayınlandığı tarih: 12 Ekim 2025</span>
+                    </div>
+                    <h2 style="margin:4px 0 10px;">Yenilikler</h2>
+                </div>
+                <div style="text-align:right">
+                    <a href="https://chat.kudopy.xyz" target="_blank" class="btn" style="background:var(--accent); color:#fff; padding:8px 14px; border-radius:10px; text-decoration:none; font-weight:600;">Projeyi Aç</a>
+                </div>
+            </div>
+
+            <div class="log" style="margin-top:14px;">
+• Yeni: Artık sadece <a href="https://kudopy.xyz">kudopy.xyz</a> sitesindeki hesabınız ile mesaj gönderebileceksiniz.
+            </div>
+        </article>
+        <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                <div>
+                    <div class="meta">
+                        <span class="version">v2.1.0</span>
+                        <span class="date">Yayınlandığı tarih: 09 Ekim 2025</span>
+                    </div>
+                    <h2 style="margin:4px 0 10px;">Yenilikler</h2>
+                </div>
+            </div>
+
+            <div class="log" style="margin-top:14px;">
+• Yeni: Artık yeni mesaj geldiğinde aşağıya kaydırmadan yeni mesajı görebileceksiniz.
+            </div>
+        </article>
+        <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                <div>
+                    <div class="meta">
+                        <span class="version">v2.1.0</span>
+                        <span class="date">Yayınlandığı tarih: 04 Ekim 2025</span>
+                    </div>
+                    <h2 style="margin:4px 0 10px;">Yenilikler</h2>
+                </div>
+            </div>
+
+            <div class="log" style="margin-top:14px;">
+• Yeni: Sunucu değiştirme özelliği eklendi.
+• Fix: Yazıyor sistemindeki bir hata düzeltildi.
+            </div>
+        </article>
+        <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                <div>
+                    <div class="meta">
+                        <span class="version">v2.0.1</span>
+                        <span class="date">Yayınlandığı tarih: 04 Ekim 2025</span>
+                    </div>
+                    <h2 style="margin:4px 0 10px;">Yenilikler</h2>
+                </div>
+            </div>
+
+            <div class="log" style="margin-top:14px;">
+• Fix: Yazıyor sistemindeki bir hata düzeltildi.
+            </div>
+        </article>
+
+
+        <a class="back" href="https://kudopy.xyz"><i class="fa-solid fa-arrow-left"></i> Ana sayfaya dön</a>
+    </main>
+</body>
+</html>

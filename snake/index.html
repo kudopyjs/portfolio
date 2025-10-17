@@ -1,0 +1,287 @@
+<html>
+<head>
+	<title>isimsiz</title>
+	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+	<meta name="generator" content="Geany 1.38" />
+	<style  type="text/css">
+		.hucre{
+			width:40px;
+			height:40px;
+			border:2px solid #ddd;
+			background-color:orange;
+			color: orangered;
+			position:absolute;
+			overflow:hidden;
+		}
+		#gamepad{
+			margin-left: 320px;
+			margin-top: 80px;
+			width: 1200px;
+			height: 800px;
+			/*background-color:#f60984;
+			border:1px solid gray; */
+		}
+		.baseHucre{
+			/* margin-left: 320px;
+			margin-top: 80px; */
+			width:40px;
+			height:40px;
+			border:2px solid #ddd;
+			background-color:green;
+			position:absolute;
+			overflow:hidden;
+		}
+		.apples{
+			width:40px;
+			height:40px;
+			border:2px solid #ddd;
+			background-color:greenyellow;
+			position:absolute;
+			overflow:hidden;
+		}
+		#buttonRestart{
+			width: 150px;
+			height: 100px;
+			position: absolute;
+			background-color: green;
+			left: 45%;
+			top: 40%;
+		}
+		#counter{
+			font-family: sans-serif;
+			color: red;
+			position: absolute;
+			left: 1600px;
+			top:300px;
+			font-size: 15em;
+		}
+		body{
+			background-color: grey;
+		}
+	</style>
+	<script>
+		var islemID=0;
+		var limitSol=800;
+		var limtTop=600;
+		var canTurn = true;
+		var sol=0;
+		var ust=0;
+		var adim=40;
+		var yon=1;
+		var kuyruk=9;
+		var point = 0;
+		var canDie = true;
+		// 1 = sag, 2 = sol, 3 = ust, 4 = alt;
+		var keynum;
+
+		var map = []
+
+		
+		document.onkeydown = function keyPressed(e){
+			if(window.event){
+				keynum = e.keyCode;
+			}
+			if(keynum == 65 && yon != 1){
+				//sol
+				yon = 2;
+			}else if(keynum == 68 && yon != 2) {
+				//sag
+				yon = 1;
+			}
+			else if(keynum == 87 && yon != 4){
+				//ust
+				yon = 3;
+			}
+			else if(keynum == 83 && yon != 3){
+				//alt
+				yon = 4;
+			}
+			if(keynum == 13) location.reload();
+			if (keynum == 70) canDie = false;
+			
+			console.log(keynum);
+		}
+		
+		
+		
+		function toLeft(){
+			sol -= adim;
+		}
+		function toRight(){
+			sol += adim;
+		}
+		function toUp(){
+			ust-=adim;
+		}
+		function toDown(){
+			ust+=adim;
+		}
+		
+		class basehucre{
+			constructor(left, top, number){
+				this.left = left;
+				this.top = top;
+				this.number = number;
+			}
+		}
+
+		function runForestRun(id){
+			
+			var hucre=document.getElementById("huc" + 1 );
+			var elma = document.getElementById("elma");
+
+			//ilk hucrenin adresi hucre isimli variable'e aktarılıyor.
+			for(i=kuyruk; i>1; i--){
+				//Bu kod son kuyruktan baslayarak bir ondeki kuyrugun yerine gecmesine yariyor.
+				document.getElementById("huc"+i).style.left = document.getElementById("huc"+(i-1)).style.left;
+				document.getElementById("huc"+i).style.top = document.getElementById("huc"+(i-1)).style.top;
+			}
+			//Yonlere gore fonksiyonlari baslat
+			if(yon == 1){
+				toRight();
+				hucre.style.left=sol;
+			}
+			if(yon == 2){
+				toLeft();
+				hucre.style.left=sol;
+			}
+			if(yon == 3){
+				toUp();
+				hucre.style.top=ust;
+			}
+			if(yon == 4){
+				toDown();
+				hucre.style.top=ust;
+			}
+
+			for(let i = 0; i<map.length; i++){
+
+			}
+
+			//Eger yilan sinirlarda ise sinirin diger ucuna yolla.
+			if(sol > 1480){
+				hucre.style.left = 320;
+				sol = 320;
+
+			}
+			if(ust > 840){
+				hucre.style.top = 80;
+				ust = 80;
+			}
+			if(sol < 320){
+				hucre.style.left = 1480;
+				sol = 1480;
+			}
+			if(ust < 80){
+				hucre.style.top = 840;
+				ust = 840;
+			}
+			
+			for(x = kuyruk; x > 1; x--){
+
+				if(hucre.style.left == document.getElementById("huc" + x).style.left && hucre.style.top == document.getElementById("huc" + x).style.top && canDie == true){
+					//Eğer kafa kuyruğa çarparsa restart butonu ekle.
+					died();
+					//butona tiklandiginda sayfayi yenile.
+				}
+			}
+
+			if(hucre.style.left == elma.style.left && hucre.style.top == elma.style.top){
+				//Yılanın kafası elma ile aynı yerde ise elmayi
+				//Elmayi yilanin kuyruguna cevir
+				point += 1;
+				kuyruk += 1;
+				console.log("elmayi yedin.");
+				document.getElementById("elma").className = "hucre";
+				document.getElementById("elma").id = "huc" + kuyruk;
+				document.getElementById("counter").innerHTML = point;
+				elmaCikart();
+			}
+			//yilanin basinin yazisini koordinatlar olarak degistir
+			hucre.innerText=sol +":" +ust;
+			
+			
+			
+			//document.getElementById("huc1").style.left=sol;
+		}//end of runForestRun
+
+		function baslat(){
+			islemID=setInterval("runForestRun()",100);
+			/*
+			document.getElementById("gamepad").innerHTML+="<div id='huc2' class='hucre' style='position:absolute; left:50; top:100;'></div>";
+			document.getElementById("gamepad").innerHTML+="<div id='huc3' class='hucre' style='position:absolute; left:100; top:100;'></div>";
+			document.getElementById("gamepad").innerHTML+="<div id='huc4' class='hucre' style='position:absolute; left:150; top:100;'></div>";
+			document.getElementById("gamepad").innerHTML+="<div id='huc5' class='hucre' style='position:absolute; left:200; top:100;'></div>";
+			*/
+		}
+
+		function died(){
+			clearInterval(islemID);
+			document.getElementById("gamepad").innerHTML = "";
+			document.getElementById("gamepad").innerHTML += '<button id = "buttonRestart" onclick="location.reload();">RESTART</button>'
+		}
+		
+		function yilanCiz(){
+			
+			let xdleft = 600;
+			for(i = 9; i>1; i--){
+				//kuyruklari sondan baslayarak ciz
+				document.getElementById("gamepad").innerHTML += '<div id="huc' + i +'" class="hucre" style="position:absolute; z-index:10; left:' + xdleft + '; top:120;"></div>'
+				xdleft -= 40;
+			}
+			//yilanin kafasini ciz
+			document.getElementById("gamepad").innerHTML += '<div id="huc1" class="hucre" style="position:absolute; left:640; top:120; z-index:100; background-color: orangered"></div>';
+		}
+
+		function gamepadCiz(){
+			let sayac = 0;
+			document.getElementById("gamepad").innerHTML = "";
+			var gamepadTop = 80;
+			for(l = 0; l<20; l++){
+				//gamepad ciz
+				for(k = 0; k<1200; k+=40){
+					map[sayac] = k + " " + gamepadTop;
+					document.getElementById("gamepad").innerHTML += '<div id="basehuccol' + k + gamepadTop + '" class="baseHucre" style=" margin-left: 320px; left: '+ k +'; top:' + gamepadTop + ';"></div>';
+					sayac++;
+				}
+				gamepadTop += 40;
+			}
+			console.log(map)
+		}
+		function elmaCikart(){
+			//asagidaki yerlerden rastgele bir yerde elma ciksin.
+			var musaitYerlerLeft = [
+				360,400,440,480,520,560,600,640,680,720,760,800,840,880,920,960,1000,1040,1080,1120,1160,1200,1240,1280,1320,1360,1400
+			]
+			var musaitYerlerTop = [
+				120,160,200,240,280,320,360,400,440,480,520,560,600,640,680,720,760,800
+			]
+			var randomLeft = Math.round(Math.random(1) * (musaitYerlerLeft.length -1));
+			var randomTop = Math.round(Math.random(1) * (musaitYerlerTop.length - 1));
+			
+			var Top = musaitYerlerTop[randomTop];
+			var Left = musaitYerlerLeft[randomLeft];
+			
+			//elmayi ekle
+			document.getElementById("gamepad").innerHTML += '<div id="elma" class="apples" style=" left:' + Left + '; top:' + Top + ';"></div>';
+		}
+		
+	</script>
+</head>
+
+<body onload="gamepadCiz(); yilanCiz(); elmaCikart();   baslat();" >
+	<div id="gamepad" >
+		<!-- <div id="huc1" class="hucre" style="position:absolute; left:360; top:0; background-color: orangered"></div>
+		<div id="huc2" class="hucre" style="position:absolute; left:320; top:0;"></div>
+		<div id="huc3" class="hucre" style="position:absolute; left:280; top:0;"></div>
+		<div id="huc4" class="hucre" style="position:absolute; left:240; top:0;"></div>
+		<div id="huc5" class="hucre" style="position:absolute; left:200; top:0;"></div>
+		<div id="huc6" class="hucre" style="position:absolute; left:160; top:0;"></div>
+		<div id="huc7" class="hucre" style="position:absolute; left:120; top:0;"></div>
+		<div id="huc8" class="hucre" style="position:absolute; left:80; top:0;"></div>
+		<div id="huc9" class="hucre" style="position:absolute; left:40; top:0;"></div>
+		<div id="huc10" class="hucre" style="position:absolute; left:0; top:0;"></div> -->
+	</div>
+	<div id="counter">0</div>
+</body>
+</html>
